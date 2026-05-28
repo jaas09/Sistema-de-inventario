@@ -1,0 +1,138 @@
+================================================================================
+       GUÍA RÁPIDA: CONECTAR TU PROYECTO A SUPABASE EN 15 MINUTOS
+================================================================================
+
+PASO 1: SUPABASE (5 minutos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Ve a: https://supabase.com
+2. Sign Up (con GitHub o email)
+3. New Project
+   - Name: supermarket
+   - Password: algo seguro (cópiala)
+   - Region: South America - São Paulo
+4. Espera 5-10 minutos a que se cree
+
+PASO 2: COPIAR CREDENCIALES (2 minutos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. En Supabase, ve a Settings > API
+2. Copia estos DOS valores:
+   - NEXT_PUBLIC_SUPABASE_URL
+   - NEXT_PUBLIC_SUPABASE_ANON_KEY
+3. Guárdalos en un bloc de notas
+
+PASO 3: CREAR BASE DE DATOS (5 minutos)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. En Supabase, ve a SQL Editor
+2. Haz click en "New Query"
+3. Abre el archivo: database.sql
+4. Cópialo TODO (Ctrl+A, Ctrl+C)
+5. Pégalo en Supabase (Ctrl+V)
+6. Haz click en "RUN"
+7. Espera 5 segundos - debería decir "Success"
+
+PASO 4: CREAR .env.local (2 minutos)
+━━━━━━━━━━━━━━━━━━
+En tu proyecto, crea el archivo .env.local con:
+
+NEXT_PUBLIC_SUPABASE_URL=https://xxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGc...
+JWT_SECRET=tu-clave-secreta
+NODE_ENV=development
+
+Reemplaza los valores con lo que copiaste en PASO 2.
+
+PASO 5: CREAR USUARIO ADMIN (3 minutos)
+━━━━━━━━━━━━━━━━━━━━━━━
+1. Ve a: https://bcrypt.online/
+2. En "String to hash" escribe: password123
+3. Salt rounds: 10
+4. Haz click en "Hash"
+5. Copia el resultado (el string largo)
+6. En Supabase SQL Editor, New Query y pega:
+
+SELECT id FROM public.tenants LIMIT 1;
+[Ejecuta y copia el ID]
+
+INSERT INTO public.usuarios (
+  tenant_id, email, nombre, apellido, rol, contrasena_hash, activo
+) VALUES (
+  'PEGA_EL_ID_DEL_TENANT',
+  'admin@test.com',
+  'Admin',
+  'System',
+  'super_admin',
+  'PEGA_EL_HASH_BCRYPT',
+  true
+);
+
+7. Haz click en "RUN"
+
+PASO 6: PROBAR (1 minuto)
+━━━━━━━━━━
+1. En la terminal: pnpm dev
+2. Abre: http://localhost:3000
+3. Intenta loguear:
+   Email: admin@test.com
+   Password: password123
+
+¡LISTO! Ya está funcionando.
+
+================================================================================
+
+ARCHIVOS IMPORTANTES:
+
+START_HERE.md              ← Léeme primero (guía general)
+SUPABASE_CMD_GUIDE.md     ← Guía detallada con fotos mentales
+SQL_COMMANDS.md           ← Todos los comandos SQL
+database.sql              ← El SQL que creas TODO
+
+================================================================================
+
+COMANDOS ÚTILES:
+
+# Ver el proyecto corriendo
+http://localhost:3000
+
+# Ver la BD en Supabase
+https://supabase.com [Dashboard]
+
+# Reiniciar servidor
+pnpm dev
+
+# Ver logs
+[Mira la terminal donde corre pnpm dev]
+
+================================================================================
+
+¿ALGO NO FUNCIONA?
+
+1. ¿Error al ejecutar SQL?
+   → Verifica que pegaste TODO el database.sql
+   → Intenta de nuevo (a veces demora)
+
+2. ¿No puedes loguear?
+   → Verifica .env.local tiene los valores correctos
+   → Verifica que el usuario admin fue creado
+   → Reinicia el servidor
+
+3. ¿Errores de conexión?
+   → Verifica la URL de Supabase
+   → Verifica la ANON_KEY
+   → Verifica que el proyecto en Supabase está activo
+
+4. ¿Algo más?
+   → Lee SUPABASE_CMD_GUIDE.md sección "SOLUCIÓN DE PROBLEMAS"
+
+================================================================================
+
+PRÓXIMOS PASOS:
+
+1. Explorar la interfaz
+2. Crear más usuarios desde la app
+3. Crear productos y categorías
+4. Probar el sistema de ventas
+5. Leer ROADMAP.md para implementar más funciones
+
+¡Felicidades! Tu sistema de supermercado está funcionando.
+
+================================================================================

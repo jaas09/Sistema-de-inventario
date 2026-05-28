@@ -1,0 +1,165 @@
+╔═══════════════════════════════════════════════════════════════════════════╗
+║                                                                           ║
+║                      ⚠️  HAZ ESTO AHORA (15 minutos)                       ║
+║                                                                           ║
+║                   Sistema de Supermercado - Configuración                 ║
+║                                                                           ║
+╚═══════════════════════════════════════════════════════════════════════════╝
+
+PROBLEMA ACTUAL
+═════════════════════════════════════════════════════════════════════════════
+
+❌ Login muestra error 401 (Unauthorized)
+❌ Dashboard no carga
+❌ Botón logout no funciona
+
+CAUSA
+═════════════════════════════════════════════════════════════════════════════
+
+El archivo .env.local NO EXISTE en tu proyecto.
+
+Sin este archivo, el sistema no puede conectarse a Supabase.
+
+SOLUCIÓN (PASO A PASO)
+═════════════════════════════════════════════════════════════════════════════
+
+PASO 1: Obtén tus credenciales de Supabase (5 min)
+─────────────────────────────────────────────────────────────
+
+1. Abre: https://supabase.com
+2. Entra en tu proyecto
+3. Haz clic en "Settings" (engranaje abajo a la izquierda)
+4. Haz clic en "API"
+5. Copia:
+   • Project URL (algo como: https://xxxxxxxx.supabase.co)
+   • anon public key (algo como: eyJhbGciOiJIUzI1NiIs...)
+
+Guarda estos valores.
+
+PASO 2: Crear archivo .env.local (3 min)
+─────────────────────────────────────────────────────────────
+
+1. En tu carpeta del proyecto (/vercel/share/v0-project/)
+2. Crea un NUEVO archivo
+3. Llámalo: .env.local (con el punto al principio)
+4. Pega esto:
+
+NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxx.supabase.co
+NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIs...
+JWT_SECRET=mi-clave-secreta-super-segura
+NODE_ENV=development
+
+5. REEMPLAZA:
+   • https://xxxxxxxx.supabase.co → Con tu Project URL
+   • eyJhbGciOiJIUzI1NiIs... → Con tu anon public key
+
+6. Guarda (Ctrl+S)
+
+PASO 3: Reiniciar servidor (2 min)
+─────────────────────────────────────────────────────────────
+
+En tu terminal:
+
+1. Presiona: Ctrl+C  (detiene el servidor)
+2. Ejecuta: pnpm dev  (reinicia)
+
+Deberías ver algo como:
+  ▲ Next.js 16.x
+  - Local: http://localhost:3000
+
+PASO 4: Probar login (2 min)
+─────────────────────────────────────────────────────────────
+
+1. Abre: http://localhost:3000
+2. Deberías ver la página de LOGIN
+
+3. Intenta loguear con:
+   Email: admin@test.com
+   Password: password123
+
+4. Haz clic en "Iniciar Sesión"
+
+SI FUNCIONA ✅
+─────────────────────────────────────────────────────────────
+
+Verás:
+• Dashboard carga
+• Ves la barra lateral
+• Puedes navegar
+• El botón "Cerrar sesión" funciona
+
+SI NO FUNCIONA ❌
+─────────────────────────────────────────────────────────────
+
+Abre el archivo: SETUP_SUPABASE_AHORA.md
+
+Tiene todas las soluciones para los problemas comunes.
+
+═════════════════════════════════════════════════════════════════════════════
+
+DESPUÉS QUE FUNCIONE EL LOGIN
+═════════════════════════════════════════════════════════════════════════════
+
+Una vez que puedas loguear y veas el dashboard:
+
+1. Lee el archivo: SIGUIENTE.md
+2. Te daré pasos para construir:
+   • Página de Recepción de Productos
+   • Página de Listar Productos
+   • Sistema de Caja (POS)
+   • Inventario
+   • Configuración
+
+Cada página se construye PASO A PASO con código listo para copiar/pegar.
+
+═════════════════════════════════════════════════════════════════════════════
+
+ARCHIVOS IMPORTANTES
+═════════════════════════════════════════════════════════════════════════════
+
+LEE AHORA:
+  • COMIENZA_AQUI.txt (Este archivo)
+  • SETUP_SUPABASE_AHORA.md (Pasos detallados)
+
+DESPUÉS:
+  • SIGUIENTE.md (Qué hacer después del login)
+  • PAGINAS.md (Qué es cada página)
+
+═════════════════════════════════════════════════════════════════════════════
+
+RESUMEN ULTRA RÁPIDO
+═════════════════════════════════════════════════════════════════════════════
+
+1. ✅ Crea .env.local con credenciales Supabase
+2. ✅ Reinicia servidor (Ctrl+C y pnpm dev)
+3. ✅ Intenta loguear
+4. ✅ Cuando funcione, lee SIGUIENTE.md
+
+ESO ES TODO.
+
+═════════════════════════════════════════════════════════════════════════════
+
+¿NECESITAS AYUDA?
+═════════════════════════════════════════════════════════════════════════════
+
+Si algo no funciona:
+
+1. Abre: SETUP_SUPABASE_AHORA.md
+   (Tiene soluciones para errores comunes)
+
+2. Revisa:
+   • ¿Existe .env.local?
+   • ¿Copié bien las credenciales?
+   • ¿Reinicié el servidor?
+   • ¿El usuario admin@test.com existe en Supabase?
+
+3. Abre la consola del navegador (F12)
+   Ve si hay errores
+
+═════════════════════════════════════════════════════════════════════════════
+
+SIGUIENTE PASO AHORA MISMO:
+
+👉 Abre: SETUP_SUPABASE_AHORA.md
+
+═════════════════════════════════════════════════════════════════════════════

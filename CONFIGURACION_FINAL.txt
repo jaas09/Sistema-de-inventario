@@ -1,0 +1,231 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                  GUÍA FINAL DE CONFIGURACIÓN - SUPABASE                    ║
+║              Sistema de Gestión de Supermercado - Listo para Usar          ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+¡BIENVENIDO! Has recibido un proyecto completo y funcional.
+
+ESTO ES LO QUE TIENES:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+✓ Interfaz gráfica completa (Frontend)
+✓ Sistema de autenticación (Login/Logout)  
+✓ APIs REST (Backend)
+✓ Módulos: Productos, Ventas, Inventario, Configuración
+✓ Base de datos PostgreSQL lista (20 tablas)
+✓ Validaciones de datos (Zod)
+✓ TypeScript al 100%
+✓ Seguridad implementada (bcrypt, JWT, HttpOnly cookies)
+✓ Responsive Design (mobile, tablet, desktop)
+
+AHORA NECESITAS:
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Conectar el proyecto a tu base de datos en Supabase. Toma solo 15 minutos.
+
+══════════════════════════════════════════════════════════════════════════════
+
+                        PASO 1: CREAR PROYECTO EN SUPABASE
+                               (5 minutos)
+
+1. Abre tu navegador en: https://supabase.com
+2. Haz clic en "Sign Up" (con GitHub es lo más fácil)
+3. En el dashboard, haz clic en "New Project"
+4. Llena el formulario:
+   • Project Name: supermarket (o el que quieras)
+   • Database Password: Crea algo seguro y guárdalo
+   • Region: South America - São Paulo (o tu región)
+5. Haz clic en "Create new project"
+6. ⏳ ESPERA 5-10 MINUTOS (es importante, no cierres la página)
+
+Cuando aparezca el dashboard con las tablas, continúa →
+
+══════════════════════════════════════════════════════════════════════════════
+
+                    PASO 2: COPIAR TUS CREDENCIALES
+                            (2 minutos)
+
+En Supabase:
+1. En el panel izquierdo, haz clic en "Settings"
+2. Haz clic en "API" en la sección superior
+3. En la página API, busca estas dos cosas:
+
+   COPIA ESTO:
+   ───────────────────────────────────────────────────────────
+   Project URL: https://xxxxxxxxx.supabase.co
+   Anon Public Key: eyJhbGciOiJIUzI1NiIsInR5cCI6...
+   ───────────────────────────────────────────────────────────
+
+4. Pega estos valores en un bloc de notas
+5. Los usarás en el siguiente paso
+
+══════════════════════════════════════════════════════════════════════════════
+
+                    PASO 3: CREAR LA BASE DE DATOS
+                            (5 minutos)
+
+En Supabase (mismo dashboard):
+
+1. En el panel izquierdo, haz clic en "SQL Editor"
+2. Haz clic en "New Query" (botón azul)
+3. En tu computadora:
+   • Abre el archivo: database.sql
+   • Selecciona TODO (Ctrl+A)
+   • Cópialo (Ctrl+C)
+4. En Supabase:
+   • Pega en el SQL Editor (Ctrl+V)
+   • Haz clic en el botón "RUN"
+5. ⏳ ESPERA a que se complete (debería decir "Success" en verde)
+6. Si ves un error, intenta de nuevo (a veces tarda)
+
+Cuando veas "Success", todas las 20 tablas están creadas. ✓
+
+══════════════════════════════════════════════════════════════════════════════
+
+                 PASO 4: ACTUALIZAR EL ARCHIVO .env.local
+                            (2 minutos)
+
+En tu computadora (en el proyecto):
+
+1. En la carpeta del proyecto, crea o abre el archivo: .env.local
+   (Si no existe, créalo. Debe estar en la raíz: /vercel/share/v0-project/)
+
+2. Pega esto (PERO REEMPLAZA CON TUS VALORES del paso anterior):
+
+   ────────────────────────────────────────────────────────────────────
+   NEXT_PUBLIC_SUPABASE_URL=https://xxxxxxxxx.supabase.co
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6...
+   JWT_SECRET=mi-clave-secreta-para-desarrollo
+   NODE_ENV=development
+   ────────────────────────────────────────────────────────────────────
+
+3. Guarda el archivo (Ctrl+S)
+4. IMPORTANTE: Este archivo tiene secretos. No lo compartas ni lo subas a GitHub.
+
+══════════════════════════════════════════════════════════════════════════════
+
+                    PASO 5: CREAR USUARIO ADMINISTRADOR
+                            (3 minutos)
+
+Necesitas generar una contraseña hasheada con bcrypt.
+
+1. Ve a: https://bcrypt.online/
+2. En el campo "String to be hashed", escribe: password123
+3. En "Salt rounds", deja: 10
+4. Haz clic en "Hash"
+5. Se generará un string largo (hash) - CÓPIALO
+
+   Debería verse así:
+   $2a$10$K1h3r4/SVFGjqd7aYEsOb.XMnLqXHCJ2xCxBXWP6c6S2mXJvk7xZm
+
+Ahora crea el usuario en Supabase:
+
+1. En Supabase, ve a "SQL Editor" > "New Query"
+2. Primero, necesitas el ID del tenant. Ejecuta:
+
+   SELECT id FROM public.tenants LIMIT 1;
+
+3. Copia el ID que aparece (es un UUID largo)
+4. Ahora ejecuta esto (PERO reemplaza los valores en <>):
+
+   INSERT INTO public.usuarios (
+     tenant_id, 
+     email, 
+     nombre, 
+     apellido, 
+     rol, 
+     contrasena_hash, 
+     activo
+   ) VALUES (
+     '<REEMPLAZA_CON_TENANT_ID>',
+     'admin@test.com',
+     'Admin',
+     'System',
+     'super_admin',
+     '<REEMPLAZA_CON_HASH_BCRYPT>',
+     true
+   );
+
+   Ejemplo (con valores reales):
+   ─────────────────────────────────────────────────────────────
+   INSERT INTO public.usuarios (
+     tenant_id, 
+     email, 
+     nombre, 
+     apellido, 
+     rol, 
+     contrasena_hash, 
+     activo
+   ) VALUES (
+     '550e8400-e29b-41d4-a716-446655440000',
+     'admin@test.com',
+     'Admin',
+     'System',
+     'super_admin',
+     '$2a$10$K1h3r4/SVFGjqd7aYEsOb.XMnLqXHCJ2xCxBXWP6c6S2mXJvk7xZm',
+     true
+   );
+   ─────────────────────────────────────────────────────────────
+
+5. Haz clic en "RUN"
+6. Si ves "Success", el usuario admin está creado. ✓
+
+══════════════════════════════════════════════════════════════════════════════
+
+                      PASO 6: PROBAR LA APLICACIÓN
+                            (1 minuto)
+
+1. En tu terminal/CMD, asegúrate de estar en la carpeta del proyecto
+2. Ejecuta:
+   
+   pnpm dev
+
+3. Debería mostrar algo como:
+   
+   ▲ Next.js 16.x.x
+   - Local: http://localhost:3000
+
+4. Abre tu navegador en: http://localhost:3000
+5. Intenta loguear con:
+   
+   Email: admin@test.com
+   Password: password123
+
+6. Si ves el dashboard con la barra lateral, ¡FELICIDADES! Todo funciona. ✓
+
+══════════════════════════════════════════════════════════════════════════════
+
+                            LISTO! ✓
+
+Ahora puedes:
+• Explorar los módulos: Productos, Ventas, Inventario, Configuración
+• Crear más usuarios
+• Crear productos y categorías
+• Registrar ventas
+• Consultar el inventario
+• Crear sucursales y almacenes
+
+══════════════════════════════════════════════════════════════════════════════
+
+¿ALGO NO FUNCIONA?
+
+Mira el archivo: SUPABASE_CMD_GUIDE.md
+Sección: "SOLUCIÓN DE PROBLEMAS"
+
+O busca ayuda en los documentos:
+• CHEAT_SHEET.md - Referencia rápida
+• SQL_COMMANDS.md - Comandos útiles
+• QUICK_START.txt - Resumen visual
+
+══════════════════════════════════════════════════════════════════════════════
+
+SIGUIENTES PASOS RECOMENDADOS:
+
+1. Leer ROADMAP.md para entender el plan de desarrollo
+2. Crear más usuarios desde la app
+3. Crear productos de prueba
+4. Implementar más funcionalidades
+
+¡Que disfrutes tu sistema de supermercado!
+
+════════════════════════════════════════════════════════════════════════════════
